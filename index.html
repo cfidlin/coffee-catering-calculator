@@ -3,239 +3,1411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#253c32">
-<title>Coffee Trailer Event Calculator</title>
+<meta name="theme-color" content="#442F13">
+<title>Wildfire Coffee Catering Event Calculator</title>
 <style>
-:root{--ink:#24352d;--muted:#69766f;--line:#dce4de;--paper:#f5f7f4;--card:#fff;--green:#294b3c;--green2:#e8f0e9;--gold:#d5a34c;--red:#a33b32;--shadow:0 8px 28px rgba(35,55,43,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--green);color:#fff;padding:24px max(18px,calc((100% - 1120px)/2));}
-header .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.78;font-weight:700}
-header h1{margin:5px 0 2px;font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);font-weight:600}
-header p{margin:0;color:#e1eae3}
-main{max-width:1120px;margin:24px auto;padding:0 16px 48px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:16px}
-.tabs{display:flex;gap:6px;background:#e9eee9;padding:5px;border-radius:12px}
-.tabs button{border:0;background:transparent;padding:9px 14px;border-radius:9px;color:var(--ink);font-weight:650;cursor:pointer}
-.tabs button.active{background:#fff;box-shadow:0 1px 5px #1b33201a}
-.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
-h2{font-size:18px;margin:0 0 14px}h3{font-size:14px;margin:0 0 10px}
-.section-note{font-size:12px;color:var(--muted);margin:-8px 0 14px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.field{display:flex;flex-direction:column;gap:5px;min-width:0}
-label{font-size:12px;font-weight:700;color:#536159}
-input{width:100%;border:1px solid #cfd9d1;border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
-input:focus{outline:3px solid #dceade;border-color:#668b72}
-input[type=checkbox]{width:auto;accent-color:var(--green)}
-.full{grid-column:1/-1}.checkline{display:flex;align-items:center;gap:9px;font-size:13px;margin-top:12px}
-.small{font-size:12px;color:var(--muted)}
-.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.segment button{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer;color:var(--ink)}
-.segment button.active{border:2px solid var(--green);background:var(--green2);padding:11px}
-.segment strong{display:block;font-size:13px}.segment span{font-size:11px;color:var(--muted)}
-.stat{background:var(--green2);border-radius:12px;padding:14px;margin-top:14px}
-.stat .label,.metric .label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750}
-.big{font-size:27px;font-weight:750;letter-spacing:-.03em;margin-top:3px}
-.summary-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1ed;font-size:13px}
-.summary-row:last-child{border:0}.summary-row span:first-child{color:var(--muted)}
-.total{display:flex;justify-content:space-between;align-items:end;padding-top:13px;margin-top:5px}
-.total strong{font-size:27px;letter-spacing:-.03em}
-.profit{background:#f0f5ef;border:1px solid #dbe8d9;border-radius:13px;padding:15px;margin-top:14px}
-.profit.negative{background:#fbefed;border-color:#f0d5d1}
-.profit .big{font-size:30px;color:#245b3b}.profit.negative .big{color:var(--red)}
-button.primary,.btn{border:0;background:var(--green);color:#fff;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
-button.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}
-button.danger{color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.history-item:last-child{border:0}.history-item strong{display:block}.history-item small{color:var(--muted)}
-.hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
-.notice{background:#fff8e8;border:1px solid #f0dfb6;padding:11px 13px;border-radius:10px;font-size:12px;color:#66532e;margin-bottom:16px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{gap:11px}.card{padding:16px}main{margin-top:16px}.toolbar{align-items:flex-start}.tabs{width:100%}.tabs button{flex:1}}
-@media print{
- body{background:#fff}.no-print,header,.toolbar,#entryColumn,#historySection,footer{display:none!important}
- main{margin:0;padding:0;max-width:none}.layout{display:block}.card{box-shadow:none;border:0;padding:0}
- #invoicePanel{display:block!important}.print-brand{display:block!important}
- .profit{display:none}.invoice-only{display:block!important}
+@font-face {
+  font-family: 'New Spirit';
+  src: url('./New Spirit SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
-.print-brand{display:none}
-.invoice-only{display:none}
+@font-face {
+  font-family: 'Futura';
+  src: url('./FuturaCyrillicBook.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #FAF7EE;
+  --charcoal: #212121;
+  --orange: #BF4F27;
+  --orange-hover: #a5411d;
+  --orange-tint: #f6e6df;
+  --blue-gray: #98AAB2;
+  --blue-gray-tint: #edf1f3;
+  --olive: #656A57;
+  --olive-tint: #eff1ec;
+  --brown: #442F13;
+  --card: #FFFFFF;
+  --line: #dcd6c8;
+  --muted: #5c5850;
+  --red: #a33226;
+  --red-tint: #fbeeed;
+  --shadow: 0 8px 26px rgba(68, 47, 19, 0.07);
+  --font-heading: 'New Spirit', Georgia, 'Times New Roman', serif;
+  --font-body: 'Futura', 'Jost', 'Century Gothic', 'Avenir Next', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.48;
+}
+
+header {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 22px max(18px, calc((100% - 1140px) / 2));
+  border-bottom: 4px solid var(--orange);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.logo-wrap {
+  background: var(--cream);
+  padding: 8px 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 54px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-fallback {
+  font-family: var(--font-heading);
+  color: var(--brown);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.header-text .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-gray);
+  font-weight: 700;
+}
+
+.header-text h1 {
+  margin: 3px 0 2px;
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 3.6vw, 33px);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.15;
+}
+
+.header-text p {
+  margin: 0;
+  color: #e6dfd1;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1140px;
+  margin: 22px auto;
+  padding: 0 16px 52px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: #ece6d8;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 9px 16px;
+  border-radius: 9px;
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tabs button.active {
+  background: var(--card);
+  color: var(--brown);
+  box-shadow: 0 2px 6px rgba(68, 47, 19, 0.1);
+}
+
+.notice {
+  background: var(--blue-gray-tint);
+  border: 1px solid #c9d5da;
+  border-left: 4px solid var(--blue-gray);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--brown);
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown);
+  margin: 0 0 10px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--olive);
+  letter-spacing: 0.02em;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #cfc7b6;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--charcoal);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-tint);
+}
+
+input[readonly] {
+  background: var(--cream);
+  color: var(--brown);
+  font-weight: 700;
+}
+
+input[type=checkbox] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-top: 13px;
+  cursor: pointer;
+}
+
+.small {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.stat {
+  background: var(--olive-tint);
+  border: 1px solid #d5dacd;
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-top: 14px;
+}
+
+.stat .label {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 700;
+}
+
+.big {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--brown);
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.expense-grid-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(95px, 0.9fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.expense-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(95px, 0.9fr);
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.price-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.price-input-wrap span {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.price-input-wrap input {
+  padding-left: 23px;
+}
+
+.expense-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.segment button {
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  transition: all 0.15s ease;
+}
+
+.segment button.active {
+  border: 2px solid var(--orange);
+  background: var(--orange-tint);
+  padding: 11.5px;
+}
+
+.segment strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--brown);
+}
+
+.segment .model-price {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--orange);
+  margin: 4px 0 2px;
+}
+
+.segment span.desc {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.active-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--orange);
+  color: #fff;
+}
+
+.segment button:not(.active) .active-badge {
+  background: #e5e0d5;
+  color: var(--muted);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #efeae0;
+  font-size: 13.5px;
+}
+
+.summary-row:last-child {
+  border-bottom: 0;
+}
+
+.summary-row span:first-child {
+  color: var(--muted);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 13px;
+  margin-top: 6px;
+  border-top: 2px solid var(--brown);
+}
+
+.total strong {
+  font-size: 27px;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+}
+
+.fin-highlight {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin: 12px 0;
+}
+
+.fin-highlight.negative {
+  background: var(--red-tint);
+  border-color: #eabbb6;
+}
+
+.fin-highlight .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  color: var(--olive);
+}
+
+.fin-highlight.negative .label,
+.fin-highlight.negative .big {
+  color: var(--red);
+}
+
+.alloc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.alloc-card {
+  border-radius: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+}
+
+.alloc-card.wildfire {
+  background: var(--orange-tint);
+  border-color: #e4bfb1;
+}
+
+.alloc-card.remaining {
+  background: var(--blue-gray-tint);
+  border-color: #c7d4da;
+}
+
+.alloc-card.negative-alloc {
+  background: var(--red-tint);
+  border-color: #eabbb6;
+}
+
+.alloc-card .alloc-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brown);
+}
+
+.alloc-card .alloc-val {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-top: 4px;
+}
+
+.alloc-card.wildfire .alloc-val {
+  color: var(--orange);
+}
+
+.alloc-card.negative-alloc .alloc-val {
+  color: var(--red);
+}
+
+button.primary {
+  border: 0;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.primary:hover {
+  background: var(--orange-hover);
+}
+
+button.secondary {
+  border: 1.5px solid var(--blue-gray);
+  background: #fff;
+  color: var(--brown);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.secondary:hover {
+  background: var(--blue-gray-tint);
+}
+
+button.danger {
+  border-color: #dfb2ad;
+  color: var(--red);
+}
+
+button.danger:hover {
+  background: var(--red-tint);
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+}
+
+.history-item strong {
+  display: block;
+  color: var(--brown);
+}
+
+.history-item small {
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px 16px 28px;
+}
+
+.print-brand,
+.invoice-only,
+#internalReportPrint {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .segment {
+    grid-template-columns: 1fr;
+  }
+  .alloc-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 16px;
+  }
+  .toolbar {
+    align-items: stretch;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tabs button {
+    flex: 1;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #212121 !important;
+  }
+  .no-print,
+  header,
+  .toolbar,
+  .notice,
+  #entryColumn,
+  #compareCard,
+  #financialCard,
+  #historySection,
+  footer {
+    display: none !important;
+  }
+  main {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .layout {
+    display: block;
+  }
+  .card {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  body:not(.print-report) #invoicePanel {
+    display: block !important;
+  }
+  body:not(.print-report) .print-brand {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #BF4F27;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  body:not(.print-report) .print-brand img {
+    height: 60px;
+    width: auto;
+  }
+  body:not(.print-report) .invoice-only {
+    display: block !important;
+  }
+
+  body.print-report #invoicePanel {
+    display: none !important;
+  }
+  body.print-report #internalReportPrint {
+    display: block !important;
+  }
+  .report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #442F13;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .report-header img {
+    height: 52px;
+    width: auto;
+  }
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 13px;
+  }
+  .report-table th,
+  .report-table td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid #ddd;
+  }
+  .report-table th:last-child,
+  .report-table td:last-child {
+    text-align: right;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="eyebrow">Your event pricing workspace</div>
- <h1>Mobile Coffee Trailer</h1>
- <p>Event calculator &amp; quote builder</p>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="wildfire-logo.png" alt="Wildfire Coffee Catering" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
+      <span class="logo-fallback" style="display:none;">WILDFIRE</span>
+    </div>
+    <div class="header-text">
+      <div class="eyebrow">Wildfire Coffee Catering</div>
+      <h1>Coffee Catering Event Calculator</h1>
+      <p>Event Pricing &amp; Profitability</p>
+    </div>
+  </div>
 </header>
+
 <main>
- <div class="toolbar no-print">
-  <div class="tabs"><button id="calculatorTab" class="active" type="button">Calculator</button><button id="historyTab" type="button">Saved quotes</button></div>
-  <button class="secondary" id="resetBtn" type="button">Reset calculator</button>
- </div>
- <div class="notice no-print">Your quotes are saved in this browser on this device. Use <b>Print / Save PDF</b> to create a client-ready quote. This first version does not sync between devices.</div>
- <section id="calculatorSection">
-  <div class="layout">
-   <div id="entryColumn">
-    <div class="card">
-     <h2>Event information</h2>
-     <div class="fields">
-      <div class="field"><label for="client">Client / company</label><input id="client" placeholder="Client name"></div>
-      <div class="field"><label for="event">Event name</label><input id="event" placeholder="Wedding, corporate event…"></div>
-      <div class="field full"><label for="location">Event location</label><input id="location" placeholder="Venue or address"></div>
-     </div>
+  <div class="toolbar no-print">
+    <div class="tabs">
+      <button id="calculatorTab" class="active" type="button">Calculator</button>
+      <button id="historyTab" type="button">Saved Quotes</button>
     </div>
-    <div class="card">
-     <h2>Hours &amp; hourly pricing</h2>
-     <div class="fields">
-      <div class="field"><label for="stock">Stocking / cleaning hours</label><input id="stock" type="number" min="0" step=".25" value="1.5"></div>
-      <div class="field"><label for="setup">Setup / teardown hours</label><input id="setup" type="number" min="0" step=".25" value="1"></div>
-      <div class="field"><label for="service">Service hours</label><input id="service" type="number" min="0" step=".25" value="2"></div>
-      <div class="field"><label for="hourlyRate">Hourly minimum ($ / hour)</label><input id="hourlyRate" type="number" min="0" step=".01" value="150"></div>
-     </div>
-     <div class="stat"><div class="label">Total billable hours</div><div class="big" id="totalHours">4.50 hours</div><div class="small">Stocking + setup/teardown + service</div></div>
-    </div>
-    <div class="card">
-     <h2>Guest package pricing</h2>
-     <div class="fields">
-      <div class="field"><label for="guests">Estimated guest count</label><input id="guests" type="number" min="0" step="1" value="100"></div>
-      <div class="field"><label for="perGuest">Price per guest ($)</label><input id="perGuest" type="number" min="0" step=".01" value="8"></div>
-     </div>
-     <div class="stat"><div class="label">Guest package subtotal</div><div class="big" id="guestSubtotal">$800.00</div><div class="small">Guest count × price per guest</div></div>
-    </div>
-    <div class="card">
-     <h2>Travel pricing</h2>
-     <div class="fields">
-      <div class="field"><label for="miles">Round-trip mileage</label><input id="miles" type="number" min="0" step=".1" value="40"></div>
-      <div class="field"><label for="mileRate">Client fee per mile ($)</label><input id="mileRate" type="number" min="0" step=".01" value="1.00"></div>
-      <div class="field full"><label>Calculated client travel charge</label><input id="travelDisplay" readonly value="$40.00"></div>
-     </div>
-    </div>
-    <div class="card">
-     <h2>Employee labor</h2>
-     <div class="fields">
-      <div class="field"><label for="employees">Number of paid employees</label><input id="employees" type="number" min="0" step="1" value="2"></div>
-      <div class="field"><label for="wage">Hourly wage per employee ($)</label><input id="wage" type="number" min="0" step=".01" value="15"></div>
-      <div class="field full"><label for="paidHours">Paid hours per employee (blank = total event hours)</label><input id="paidHours" type="number" min="0" step=".25" placeholder="Uses total event hours"></div>
-     </div>
-     <label class="checkline"><input id="addLabor" type="checkbox"> Add employee wages as a separate charge to the client</label>
-     <p class="small" id="wageCost">Estimated employee wage cost: $135.00</p>
-    </div>
-    <div class="card">
-     <h2>Business expenses</h2>
-     <div class="fields">
-      <div class="field"><label for="vehicleCost">Actual vehicle cost per mile ($)</label><input id="vehicleCost" type="number" min="0" step=".01" value=".35"></div>
-      <div class="field"><label for="otherExpenses">Other event expenses ($)</label><input id="otherExpenses" type="number" min="0" step=".01" value="150"></div>
-     </div>
-     <p class="small">Enter estimated supplies, coffee, milk, cups, syrups, card fees, parking, and other event-specific costs. Vehicle cost is separate from the mileage fee charged to the client.</p>
-    </div>
-   </div>
-   <div id="summaryColumn">
-    <div class="card">
-     <h2>Compare pricing models</h2>
-     <div class="segment">
-      <button id="hourlyMode" class="active" type="button"><strong>A · Hourly minimum</strong><span>All billable hours × hourly rate</span></button>
-      <button id="packageMode" type="button"><strong>B · Guest package</strong><span>Prep/setup + per-guest price</span></button>
-     </div>
-     <div style="margin-top:17px">
-      <div class="summary-row"><span id="baseLabel">Hourly minimum</span><b id="baseAmount">$675.00</b></div>
-      <div class="summary-row" id="guestRow" style="display:none"><span>Guest package</span><b id="guestAmount">$800.00</b></div>
-      <div class="summary-row"><span>Employee charge to client</span><b id="laborCharge">$0.00</b></div>
-      <div class="summary-row"><span>Travel charge</span><b id="travelCharge">$40.00</b></div>
-      <div class="total"><span><b>Suggested client price</b></span><strong id="invoiceTotal">$715.00</strong></div>
-      <div class="actions no-print">
-       <button class="primary" id="saveBtn" type="button">Save quote</button>
-       <button class="secondary" id="printBtn" type="button">Print / Save PDF</button>
+    <button class="secondary" id="resetBtn" type="button">Reset Calculator</button>
+  </div>
+
+  <div class="notice no-print">
+    Quotes are saved locally in this browser on this device. Use <strong>Print Quote / Save PDF</strong> for a client-ready quote (internal costs are automatically hidden), or <strong>Internal Profit Report</strong> for full expense and allocation records.
+  </div>
+
+  <section id="calculatorSection">
+    <div class="layout">
+      <div id="entryColumn">
+        <div class="card">
+          <h2>1. Event Details</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="client">Client Name</label>
+              <input id="client" type="text" placeholder="Client or company name">
+            </div>
+            <div class="field">
+              <label for="event">Event Name</label>
+              <input id="event" type="text" placeholder="Wedding, corporate event…">
+            </div>
+            <div class="field full">
+              <label for="location">Event Location</label>
+              <input id="location" type="text" placeholder="Venue name or address">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Event Hours &amp; Pricing</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="stock">Stocking / Cleaning Hours</label>
+              <input id="stock" type="number" min="0" step="0.25" value="1.5">
+            </div>
+            <div class="field">
+              <label for="setup">Setup Hours</label>
+              <input id="setup" type="number" min="0" step="0.25" value="0.5">
+            </div>
+            <div class="field">
+              <label for="teardown">Teardown Hours</label>
+              <input id="teardown" type="number" min="0" step="0.25" value="0.5">
+            </div>
+            <div class="field">
+              <label for="service">Service Hours</label>
+              <input id="service" type="number" min="0" step="0.25" value="2">
+            </div>
+            <div class="field">
+              <label for="hourlyRate">Hourly Minimum Rate ($ / hr)</label>
+              <input id="hourlyRate" type="number" min="0" step="0.01" value="150">
+            </div>
+            <div class="field">
+              <label for="guests">Estimated Guest Count</label>
+              <input id="guests" type="number" min="0" step="1" value="100">
+            </div>
+            <div class="field full">
+              <label for="perGuest">Price Per Guest ($)</label>
+              <input id="perGuest" type="number" min="0" step="0.01" value="8">
+            </div>
+          </div>
+          <div class="stat">
+            <div class="label">Total Billable Hours</div>
+            <div class="big" id="totalHours">4.50 hours</div>
+            <div class="small">Stocking/Cleaning + Setup + Teardown + Service</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Travel</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="miles">Round-Trip Mileage</label>
+              <input id="miles" type="number" min="0" step="0.1" value="40">
+            </div>
+            <div class="field">
+              <label for="mileRate">Client Mileage Rate ($ / mile)</label>
+              <input id="mileRate" type="number" min="0" step="0.01" value="1.00">
+            </div>
+            <div class="field">
+              <label for="vehicleCost">Actual Vehicle Cost ($ / mile)</label>
+              <input id="vehicleCost" type="number" min="0" step="0.01" value="0.35">
+            </div>
+            <div class="field">
+              <label>Client Travel Revenue</label>
+              <input id="travelDisplay" readonly value="$40.00">
+            </div>
+          </div>
+          <p class="small" id="vehicleExpenseNote">Internal vehicle operating expense: $14.00</p>
+        </div>
+
+        <div class="card">
+          <h2>4. Staffing</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="employees">Number of Paid Employees</label>
+              <input id="employees" type="number" min="0" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="wage">Employee Hourly Wage ($)</label>
+              <input id="wage" type="number" min="0" step="0.01" value="15">
+            </div>
+            <div class="field full">
+              <label for="paidHours">Employee Paid Hours (blank = total event hours)</label>
+              <input id="paidHours" type="number" min="0" step="0.25" placeholder="Defaults to total event hours">
+            </div>
+          </div>
+          <label class="checkline">
+            <input id="addLabor" type="checkbox">
+            Add employee wages as a separate charge to the client
+          </label>
+          <p class="small" id="wageCost">Internal employee labor expense: $135.00</p>
+        </div>
+
+        <div class="card">
+          <h2>5. Other Event Expenses</h2>
+          <p class="small" style="margin-top:-6px;margin-bottom:12px;">Enter up to five custom event expenses (e.g., supplies, ingredients, fees, parking). Empty rows count as $0.00.</p>
+          <div class="expense-grid-header">
+            <label>Expense Name</label>
+            <label>Price ($)</label>
+          </div>
+          <div id="customExpensesContainer">
+            <div class="expense-row">
+              <input id="expName1" type="text" placeholder="Expense description">
+              <div class="price-input-wrap"><span>$</span><input id="expPrice1" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <div class="expense-row">
+              <input id="expName2" type="text" placeholder="Expense description">
+              <div class="price-input-wrap"><span>$</span><input id="expPrice2" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <div class="expense-row">
+              <input id="expName3" type="text" placeholder="Expense description">
+              <div class="price-input-wrap"><span>$</span><input id="expPrice3" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <div class="expense-row">
+              <input id="expName4" type="text" placeholder="Expense description">
+              <div class="price-input-wrap"><span>$</span><input id="expPrice4" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <div class="expense-row">
+              <input id="expName5" type="text" placeholder="Expense description">
+              <div class="price-input-wrap"><span>$</span><input id="expPrice5" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+          </div>
+          <div class="expense-total-bar">
+            <span>Custom Event Expenses Total</span>
+            <span id="customExpensesTotal">$0.00</span>
+          </div>
+        </div>
       </div>
-     </div>
+
+      <div id="summaryColumn">
+        <div class="card" id="compareCard">
+          <h2>6. Pricing Comparison</h2>
+          <p class="small" style="margin-top:-6px;margin-bottom:12px;">Select which pricing structure applies to the final client quote:</p>
+          <div class="segment">
+            <button id="hourlyMode" class="active" type="button">
+              <strong>Hourly Minimum</strong>
+              <span class="model-price" id="compareHourlyTotal">$675.00</span>
+              <span class="desc">All billable hours × hourly rate</span>
+              <span class="active-badge" id="hourlyBadge">Selected for Quote</span>
+            </button>
+            <button id="packageMode" type="button">
+              <strong>Prepaid Guest Package</strong>
+              <span class="model-price" id="comparePackageTotal">$1,175.00</span>
+              <span class="desc">Prep/setup/teardown + guest package</span>
+              <span class="active-badge" id="packageBadge">Use This Model</span>
+            </button>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="summary-row"><span id="baseLabel">Hourly Minimum Base</span><b id="baseAmount">$675.00</b></div>
+            <div class="summary-row" id="guestRow" style="display:none"><span>Guest Package Subtotal</span><b id="guestAmount">$800.00</b></div>
+            <div class="summary-row"><span>Separate Employee Charge</span><b id="laborCharge">$0.00</b></div>
+            <div class="summary-row"><span>Travel Charge</span><b id="travelCharge">$40.00</b></div>
+            <div class="total">
+              <span><b>Final Client Quote</b></span>
+              <strong id="invoiceTotal">$715.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="invoicePanel">
+          <div class="print-brand">
+            <div>
+              <img src="wildfire-logo.png" alt="Wildfire" onerror="this.style.display='none'">
+              <div style="font-family:var(--font-heading);font-size:22px;color:#442F13;margin-top:4px;">Wildfire Coffee Catering</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700;color:#BF4F27;text-transform:uppercase;letter-spacing:0.1em;font-size:12px;">Event Quote</div>
+              <div class="small" id="quoteDatePrint"></div>
+            </div>
+          </div>
+
+          <h2>Client Quote Preview</h2>
+          <div id="invoiceMeta" class="small" style="color:var(--charcoal);">Add client and event details above.</div>
+          <div id="invoiceLines" style="margin-top:12px"></div>
+          <div class="total">
+            <b>Quote Total</b>
+            <strong id="previewTotal">$715.00</strong>
+          </div>
+          <p class="small invoice-only" style="margin-top:18px;border-top:1px solid #e5dfd2;padding-top:10px;">
+            Thank you for considering Wildfire for your event! Please reach out with any questions regarding your coffee catering package.
+          </p>
+        </div>
+
+        <div class="card" id="financialCard">
+          <h2>7. Financial Summary (Internal)</h2>
+          <div class="summary-row"><span>1. Gross Event Revenue</span><b id="finGross">$715.00</b></div>
+          <div class="summary-row"><span>2. Total Event Expenses</span><b id="finExpenses">− $149.00</b></div>
+          <div style="padding-left:12px;margin-bottom:4px;">
+            <div class="summary-row" style="font-size:12px;padding:4px 0;"><span>• Employee Labor Expense</span><span id="finExpLabor">$135.00</span></div>
+            <div class="summary-row" style="font-size:12px;padding:4px 0;"><span>• Vehicle Operating Expense</span><span id="finExpVehicle">$14.00</span></div>
+            <div class="summary-row" style="font-size:12px;padding:4px 0;"><span>• Custom Event Expenses (5 rows)</span><span id="finExpCustom">$0.00</span></div>
+          </div>
+
+          <div class="fin-highlight" id="netBox">
+            <div class="label">3. Net After Expenses</div>
+            <div class="big" id="finNet">$566.00</div>
+            <div class="small" id="finMargin">Net profit margin: 79.2%</div>
+          </div>
+
+          <div class="alloc-grid">
+            <div class="alloc-card wildfire" id="wfAllocBox">
+              <div class="alloc-title">4. Wildfire Net Income (66.67%)</div>
+              <div class="alloc-val" id="finWildfire">$377.33</div>
+            </div>
+            <div class="alloc-card remaining" id="remAllocBox">
+              <div class="alloc-title">5. Remaining Allocation (33.33%)</div>
+              <div class="alloc-val" id="finRemaining">$188.67</div>
+            </div>
+          </div>
+
+          <div class="actions no-print" style="margin-top:18px;">
+            <button class="primary" id="saveBtn" type="button">Save Quote</button>
+            <button class="secondary" id="printBtn" type="button">Print Quote / Save PDF</button>
+            <button class="secondary" id="reportBtn" type="button">Internal Profit Report</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card" id="invoicePanel">
-     <div class="print-brand"><h1>Mobile Coffee Trailer</h1><p>Event quote</p></div>
-     <h2>Client quote preview</h2>
-     <div id="invoiceMeta" class="small">Add client and event details above.</div>
-     <div id="invoiceLines" style="margin-top:12px"></div>
-     <div class="total"><b>Quote total</b><strong id="previewTotal">$715.00</strong></div>
-     <p class="small invoice-only">Thank you for considering us for your event!</p>
-    </div>
+  </section>
+
+  <section id="historySection" class="hidden">
     <div class="card">
-     <h2>Internal profit estimate</h2>
-     <div class="summary-row"><span>Client invoice total</span><b id="profitRevenue">$715.00</b></div>
-     <div class="summary-row"><span>Employee wages</span><b id="profitWages">$135.00</b></div>
-     <div class="summary-row"><span>Vehicle operating cost</span><b id="profitVehicle">$14.00</b></div>
-     <div class="summary-row"><span>Other event expenses</span><b id="profitOther">$150.00</b></div>
-     <div class="profit" id="profitBox"><div class="label">Estimated net profit</div><div class="big" id="netProfit">$416.00</div><div class="small" id="profitMargin">Estimated margin: 58.2%</div></div>
-     <p class="small">This is an estimate before taxes, fixed overhead, insurance, owner compensation, and any costs you have not entered.</p>
-     <div class="actions no-print"><button class="secondary" id="reportBtn" type="button">Print internal profit report</button></div>
+      <h2>Saved Quotes</h2>
+      <p class="small" style="margin-top:-6px;margin-bottom:12px;">Quotes are saved in your browser's local storage on this device. Open any quote to review, edit, or print.</p>
+      <div id="historyList"></div>
     </div>
-   </div>
-  </div>
- </section>
- <section id="historySection" class="hidden">
-  <div class="card">
-   <h2>Saved quotes</h2><p class="small">Quotes are stored only in this browser. Save a quote to keep a record, then reopen it to edit or print.</p>
-   <div id="historyList"></div>
-  </div>
- </section>
+  </section>
+
+  <section id="internalReportPrint"></section>
 </main>
-<footer>Private event pricing tool · Data stays in this browser unless you print or export it.</footer>
+
+<footer class="no-print">
+  Wildfire Coffee Catering · Internal Event Pricing &amp; Profitability Tool · Data is stored locally in your browser.
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const fields=['client','event','location','stock','setup','service','hourlyRate','guests','perGuest','miles','mileRate','employees','wage','paidHours','addLabor','vehicleCost','otherExpenses'];
-let mode='hourly', reportMode=false;
-const money=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'});
-const val=id=>$(id).type==='checkbox'?$(id).checked:$(id).value;
-const num=id=>Math.max(0,Number($(id).value)||0);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function calc(){
- const prep=num('stock')+num('setup'), hours=prep+num('service');
- const paid=$('paidHours').value.trim()===''?hours:num('paidHours');
- const wages=$('addLabor').checked?num('employees')*num('wage')*paid:num('employees')*num('wage')*paid;
- const laborCharge=$('addLabor').checked?wages:0;
- const mileage=num('miles')*num('mileRate'), vehicle=num('miles')*num('vehicleCost');
- const base=hours*num('hourlyRate'), guest=num('guests')*num('perGuest');
- const total=(mode==='hourly'?base:prep*num('hourlyRate')+guest)+laborCharge+mileage;
- const other=num('otherExpenses'), profit=total-wages-vehicle-other;
- return {prep,hours,paid,wages,laborCharge,mileage,vehicle,base,guest,total,other,profit,margin:total?profit/total*100:0};
+const $ = id => document.getElementById(id);
+
+const scalarFields = [
+  'client', 'event', 'location',
+  'stock', 'setup', 'teardown', 'service', 'hourlyRate',
+  'guests', 'perGuest',
+  'miles', 'mileRate', 'vehicleCost',
+  'employees', 'wage', 'paidHours', 'addLabor',
+  'expName1', 'expPrice1',
+  'expName2', 'expPrice2',
+  'expName3', 'expPrice3',
+  'expName4', 'expPrice4',
+  'expName5', 'expPrice5'
+];
+
+let mode = 'hourly';
+
+const money = n => {
+  const val = Number(n) || 0;
+  return val.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+};
+
+const val = id => ($(id).type === 'checkbox' ? $(id).checked : $(id).value);
+const num = id => Math.max(0, Number($(id).value) || 0);
+
+const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
+
+function getCustomExpenses() {
+  const items = [];
+  let sum = 0;
+  for (let i = 1; i <= 5; i++) {
+    const name = $('expName' + i).value.trim();
+    const amount = num('expPrice' + i);
+    sum += amount;
+    items.push({ index: i, name, amount });
+  }
+  return { items, sum };
 }
-function render(){
- const c=calc();
- $('totalHours').textContent=c.hours.toFixed(2)+' hours';
- $('guestSubtotal').textContent=money(c.guest);
- $('travelDisplay').value=money(c.mileage);
- $('wageCost').textContent='Estimated employee wage cost: '+money(c.wages)+' ('+c.paid+' paid hours each)';
- $('hourlyMode').classList.toggle('active',mode==='hourly');$('packageMode').classList.toggle('active',mode==='package');
- $('baseLabel').textContent=mode==='hourly'?'Hourly minimum':'Preparation / setup';
- $('baseAmount').textContent=money(mode==='hourly'?c.base:c.prep*num('hourlyRate'));
- $('guestRow').style.display=mode==='package'?'flex':'none';$('guestAmount').textContent=money(c.guest);
- $('laborCharge').textContent=money(c.laborCharge);$('travelCharge').textContent=money(c.mileage);
- $('invoiceTotal').textContent=money(c.total);$('previewTotal').textContent=money(c.total);
- $('profitRevenue').textContent=money(c.total);$('profitWages').textContent='− '+money(c.wages);
- $('profitVehicle').textContent='− '+money(c.vehicle);$('profitOther').textContent='− '+money(c.other);
- $('netProfit').textContent=money(c.profit);$('profitMargin').textContent='Estimated margin: '+c.margin.toFixed(1)+'%';
- $('profitBox').classList.toggle('negative',c.profit<0);
- const client=$('client').value,event=$('event').value,location=$('location').value;
- $('invoiceMeta').innerHTML=[client&&'<b>Client:</b> '+safe(client),event&&'<b>Event:</b> '+safe(event),location&&'<b>Location:</b> '+safe(location)].filter(Boolean).join('<br>')||'Add client and event details above.';
- const lines=mode==='hourly'?[['Event hours ('+c.hours.toFixed(2)+' × '+money(num('hourlyRate'))+')',c.base]]:[['Preparation / setup ('+c.prep.toFixed(2)+' × '+money(num('hourlyRate'))+')',c.prep*num('hourlyRate')],['Guest package ('+num('guests')+' × '+money(num('perGuest'))+')',c.guest]];
- if(c.laborCharge)lines.push(['Additional employee labor',c.laborCharge]);
- if(c.mileage)lines.push(['Travel ('+num('miles')+' miles × '+money(num('mileRate'))+'/mile)',c.mileage]);
- $('invoiceLines').innerHTML=lines.map(([l,a])=>'<div class="summary-row"><span>'+safe(l)+'</span><b>'+money(a)+'</b></div>').join('');
+
+function calc() {
+  const stock = num('stock');
+  const setup = num('setup');
+  const teardown = num('teardown');
+  const service = num('service');
+  const prepHours = stock + setup + teardown;
+  const totalHours = prepHours + service;
+  const hourlyRate = num('hourlyRate');
+
+  const guests = num('guests');
+  const perGuest = num('perGuest');
+
+  const hourlyModelBase = totalHours * hourlyRate;
+  const packageModelBase = (prepHours * hourlyRate) + (guests * perGuest);
+
+  const miles = num('miles');
+  const mileRate = num('mileRate');
+  const vehicleCostPerMile = num('vehicleCost');
+  const travelRevenue = miles * mileRate;
+  const vehicleExpense = miles * vehicleCostPerMile;
+
+  const employees = num('employees');
+  const wage = num('wage');
+  const paidHours = $('paidHours').value.trim() === '' ? totalHours : num('paidHours');
+  const employeeLaborExpense = employees * wage * paidHours;
+  const separateEmployeeCharge = $('addLabor').checked ? employeeLaborExpense : 0;
+
+  const customExp = getCustomExpenses();
+  const customExpensesSum = customExp.sum;
+
+  const selectedBaseRevenue = mode === 'hourly' ? hourlyModelBase : packageModelBase;
+  const grossRevenue = selectedBaseRevenue + travelRevenue + separateEmployeeCharge;
+
+  const totalExpenses = employeeLaborExpense + vehicleExpense + customExpensesSum;
+  const netAfterExpenses = grossRevenue - totalExpenses;
+
+  const wildfireNetIncome = netAfterExpenses * (2 / 3);
+  const remainingAllocation = netAfterExpenses * (1 / 3);
+
+  const hourlyTotalWithExtras = hourlyModelBase + travelRevenue + separateEmployeeCharge;
+  const packageTotalWithExtras = packageModelBase + travelRevenue + separateEmployeeCharge;
+
+  return {
+    stock, setup, teardown, service, prepHours, totalHours, hourlyRate,
+    guests, perGuest,
+    hourlyModelBase, packageModelBase,
+    hourlyTotalWithExtras, packageTotalWithExtras,
+    miles, mileRate, vehicleCostPerMile, travelRevenue, vehicleExpense,
+    employees, wage, paidHours, employeeLaborExpense, separateEmployeeCharge,
+    customExpItems: customExp.items, customExpensesSum,
+    grossRevenue, totalExpenses, netAfterExpenses,
+    wildfireNetIncome, remainingAllocation,
+    margin: grossRevenue > 0 ? (netAfterExpenses / grossRevenue) * 100 : 0
+  };
 }
-fields.forEach(id=>$(id).addEventListener('input',render));
-$('hourlyMode').onclick=()=>{mode='hourly';render()};$('packageMode').onclick=()=>{mode='package';render()};
-$('calculatorTab').onclick=()=>showTab('calculator');$('historyTab').onclick=()=>showTab('history');
-function showTab(which){$('calculatorSection').classList.toggle('hidden',which!=='calculator');$('historySection').classList.toggle('hidden',which!=='history');$('calculatorTab').classList.toggle('active',which==='calculator');$('historyTab').classList.toggle('active',which==='history');if(which==='history')renderHistory()}
-function getData(){const d={mode};fields.forEach(id=>d[id]=val(id));return d}
-function setData(d){fields.forEach(id=>{if(d[id]!==undefined){if($(id).type==='checkbox')$(id).checked=!!d[id];else $(id).value=d[id]}});mode=d.mode||'hourly';render()}
-function getHistory(){try{return JSON.parse(localStorage.getItem('coffeeTrailerQuotes')||'[]')}catch(e){return []}}
-function saveHistory(arr){localStorage.setItem('coffeeTrailerQuotes',JSON.stringify(arr))}
-$('saveBtn').onclick=()=>{const d=getData(),c=calc();d.id=Date.now();d.savedAt=new Date().toLocaleString();d.total=c.total;const h=getHistory();h.unshift(d);saveHistory(h);$('saveBtn').textContent='Quote saved ✓';setTimeout(()=>$('saveBtn').textContent='Save quote',1400)};
-function renderHistory(){const h=getHistory();$('historyList').innerHTML=h.length?h.map(q=>`<div class="history-item"><div><strong>${safe(q.client||'Untitled client')} · ${money(q.total)}</strong><small>${safe(q.event||'Event')} · ${safe(q.savedAt||'')}</small></div><div class="actions" style="margin:0"><button class="secondary" data-load="${q.id}">Open</button><button class="secondary danger" data-delete="${q.id}">Delete</button></div></div>`).join(''):'<p class="small">No saved quotes yet.</p>'}
-$('historyList').addEventListener('click',e=>{const id=Number(e.target.dataset.load||e.target.dataset.delete);if(!id)return;const h=getHistory();if(e.target.dataset.load){const q=h.find(x=>x.id===id);if(q){setData(q);showTab('calculator')}}else if(e.target.dataset.delete){if(confirm('Delete this saved quote?')){saveHistory(h.filter(x=>x.id!==id));renderHistory()}}});
-$('resetBtn').onclick=()=>{if(!confirm('Reset all calculator fields?'))return;document.querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=i.defaultValue||''});$('client').value='';$('event').value='';$('location').value='';$('paidHours').value='';mode='hourly';render()};
-$('printBtn').onclick=()=>{reportMode=false;document.body.classList.remove('print-report');window.print()};
-$('reportBtn').onclick=()=>{reportMode=true;document.body.classList.add('print-report');window.print();document.body.classList.remove('print-report')};
-window.addEventListener('afterprint',()=>document.body.classList.remove('print-report'));
+
+function render() {
+  const c = calc();
+
+  $('totalHours').textContent = c.totalHours.toFixed(2) + ' hours';
+  $('travelDisplay').value = money(c.travelRevenue);
+  $('vehicleExpenseNote').textContent = 'Internal vehicle operating expense: ' + money(c.vehicleExpense);
+  $('wageCost').textContent = 'Internal employee labor expense: ' + money(c.employeeLaborExpense) + ' (' + c.paidHours.toFixed(2) + ' paid hrs/employee)';
+  $('customExpensesTotal').textContent = money(c.customExpensesSum);
+
+  $('hourlyMode').classList.toggle('active', mode === 'hourly');
+  $('packageMode').classList.toggle('active', mode === 'package');
+  $('compareHourlyTotal').textContent = money(c.hourlyTotalWithExtras);
+  $('comparePackageTotal').textContent = money(c.packageTotalWithExtras);
+  $('hourlyBadge').textContent = mode === 'hourly' ? 'Selected for Quote' : 'Select Hourly';
+  $('packageBadge').textContent = mode === 'package' ? 'Selected for Quote' : 'Select Package';
+
+  $('baseLabel').textContent = mode === 'hourly' ? 'Hourly Minimum Base' : 'Prep / Setup / Teardown Base';
+  $('baseAmount').textContent = money(mode === 'hourly' ? c.hourlyModelBase : c.prepHours * c.hourlyRate);
+  $('guestRow').style.display = mode === 'package' ? 'flex' : 'none';
+  $('guestAmount').textContent = money(c.guests * c.perGuest);
+  $('laborCharge').textContent = money(c.separateEmployeeCharge);
+  $('travelCharge').textContent = money(c.travelRevenue);
+  $('invoiceTotal').textContent = money(c.grossRevenue);
+  $('previewTotal').textContent = money(c.grossRevenue);
+
+  const client = $('client').value.trim();
+  const eventName = $('event').value.trim();
+  const location = $('location').value.trim();
+  $('quoteDatePrint').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const metaLines = [
+    client ? '<strong>Client:</strong> ' + safe(client) : '',
+    eventName ? '<strong>Event:</strong> ' + safe(eventName) : '',
+    location ? '<strong>Location:</strong> ' + safe(location) : '',
+    '<strong>Pricing Structure:</strong> ' + (mode === 'hourly' ? 'Hourly Minimum' : 'Prepaid Guest Package')
+  ].filter(Boolean);
+  $('invoiceMeta').innerHTML = metaLines.join('<br>');
+
+  const quoteLines = mode === 'hourly'
+    ? [['Event Service & Preparation (' + c.totalHours.toFixed(2) + ' hrs @ ' + money(c.hourlyRate) + '/hr)', c.hourlyModelBase]]
+    : [
+        ['Preparation, Setup & Teardown (' + c.prepHours.toFixed(2) + ' hrs @ ' + money(c.hourlyRate) + '/hr)', c.prepHours * c.hourlyRate],
+        ['Prepaid Guest Package (' + c.guests + ' guests @ ' + money(c.perGuest) + '/guest)', c.guests * c.perGuest]
+      ];
+
+  if (c.separateEmployeeCharge > 0) {
+    quoteLines.push(['Event Staffing Charge', c.separateEmployeeCharge]);
+  }
+  if (c.travelRevenue > 0) {
+    quoteLines.push(['Travel & Mileage (' + c.miles + ' round-trip miles @ ' + money(c.mileRate) + '/mi)', c.travelRevenue]);
+  }
+
+  $('invoiceLines').innerHTML = quoteLines
+    .map(([label, amt]) => `<div class="summary-row"><span>${safe(label)}</span><b>${money(amt)}</b></div>`)
+    .join('');
+
+  $('finGross').textContent = money(c.grossRevenue);
+  $('finExpenses').textContent = '− ' + money(c.totalExpenses);
+  $('finExpLabor').textContent = money(c.employeeLaborExpense);
+  $('finExpVehicle').textContent = money(c.vehicleExpense);
+  $('finExpCustom').textContent = money(c.customExpensesSum);
+
+  $('finNet').textContent = money(c.netAfterExpenses);
+  $('finMargin').textContent = 'Net profit margin: ' + c.margin.toFixed(1) + '%';
+  $('finWildfire').textContent = money(c.wildfireNetIncome);
+  $('finRemaining').textContent = money(c.remainingAllocation);
+
+  const isNegative = c.netAfterExpenses < 0;
+  $('netBox').classList.toggle('negative', isNegative);
+  $('wfAllocBox').classList.toggle('negative-alloc', isNegative);
+  $('remAllocBox').classList.toggle('negative-alloc', isNegative);
+}
+
+function buildInternalReportHTML() {
+  const c = calc();
+  const client = $('client').value.trim() || 'Unspecified Client';
+  const eventName = $('event').value.trim() || 'Unspecified Event';
+  const location = $('location').value.trim() || 'Unspecified Location';
+  const dateStr = new Date().toLocaleString('en-US');
+
+  const populatedCustom = c.customExpItems.filter(item => item.name !== '' || item.amount > 0);
+  const customRowsHTML = populatedCustom.length
+    ? populatedCustom.map(item => `
+        <tr>
+          <td>Custom Expense #${item.index}: ${safe(item.name || 'Unnamed Expense')}</td>
+          <td>${money(item.amount)}</td>
+        </tr>
+      `).join('')
+    : '<tr><td>Custom Event Expenses (None entered)</td><td>$0.00</td></tr>';
+
+  $('internalReportPrint').innerHTML = `
+    <div class="report-header">
+      <div>
+        <img src="wildfire-logo.png" alt="Wildfire" onerror="this.style.display='none'">
+        <h2 style="margin:6px 0 2px;">Internal Event Financial Report</h2>
+        <div class="small">Wildfire Coffee Catering · Confidential Internal Record</div>
+      </div>
+      <div style="text-align:right;" class="small">
+        Generated: ${safe(dateStr)}<br>
+        Model: ${mode === 'hourly' ? 'Hourly Minimum' : 'Prepaid Guest Package'}
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;font-size:13px;">
+      <strong>Client:</strong> ${safe(client)} &nbsp;|&nbsp;
+      <strong>Event:</strong> ${safe(eventName)} &nbsp;|&nbsp;
+      <strong>Location:</strong> ${safe(location)}
+    </div>
+
+    <h3>Revenue Breakdown</h3>
+    <table class="report-table">
+      <tr>
+        <td>${mode === 'hourly'
+          ? `Hourly Minimum (${c.totalHours.toFixed(2)} hrs × ${money(c.hourlyRate)})`
+          : `Prepaid Guest Package (${c.prepHours.toFixed(2)} prep hrs × ${money(c.hourlyRate)} + ${c.guests} guests × ${money(c.perGuest)})`
+        }</td>
+        <td>${money(mode === 'hourly' ? c.hourlyModelBase : c.packageModelBase)}</td>
+      </tr>
+      <tr>
+        <td>Travel Revenue (${c.miles} mi × ${money(c.mileRate)}/mi)</td>
+        <td>${money(c.travelRevenue)}</td>
+      </tr>
+      <tr>
+        <td>Separate Employee Charge to Client</td>
+        <td>${money(c.separateEmployeeCharge)}</td>
+      </tr>
+      <tr style="font-weight:700;background:#FAF7EE;">
+        <td>1. Gross Event Revenue</td>
+        <td>${money(c.grossRevenue)}</td>
+      </tr>
+    </table>
+
+    <h3>Expense Breakdown</h3>
+    <table class="report-table">
+      <tr>
+        <td>Employee Labor Expense (${c.employees} employees × ${money(c.wage)}/hr × ${c.paidHours.toFixed(2)} hrs)</td>
+        <td>${money(c.employeeLaborExpense)}</td>
+      </tr>
+      <tr>
+        <td>Vehicle Operating Expense (${c.miles} mi × ${money(c.vehicleCostPerMile)}/mi)</td>
+        <td>${money(c.vehicleExpense)}</td>
+      </tr>
+      ${customRowsHTML}
+      <tr style="font-weight:700;background:#FAF7EE;">
+        <td>2. Total Event Expenses</td>
+        <td>${money(c.totalExpenses)}</td>
+      </tr>
+    </table>
+
+    <h3>Net Income &amp; Allocation Summary</h3>
+    <table class="report-table">
+      <tr style="font-weight:700;font-size:15px;background:#f4efe4;">
+        <td>3. Net After Expenses (Gross Revenue − Total Expenses)</td>
+        <td>${money(c.netAfterExpenses)} (${c.margin.toFixed(1)}%)</td>
+      </tr>
+      <tr style="font-weight:700;color:#BF4F27;">
+        <td>4. Wildfire Net Income (2/3 · 66.67%)</td>
+        <td>${money(c.wildfireNetIncome)}</td>
+      </tr>
+      <tr style="font-weight:700;color:#442F13;">
+        <td>5. Remaining Allocation (1/3 · 33.33%)</td>
+        <td>${money(c.remainingAllocation)}</td>
+      </tr>
+    </table>
+  `;
+}
+
+scalarFields.forEach(id => $(id).addEventListener('input', render));
+
+$('hourlyMode').onclick = () => { mode = 'hourly'; render(); };
+$('packageMode').onclick = () => { mode = 'package'; render(); };
+
+$('calculatorTab').onclick = () => showTab('calculator');
+$('historyTab').onclick = () => showTab('history');
+
+function showTab(which) {
+  $('calculatorSection').classList.toggle('hidden', which !== 'calculator');
+  $('historySection').classList.toggle('hidden', which !== 'history');
+  $('calculatorTab').classList.toggle('active', which === 'calculator');
+  $('historyTab').classList.toggle('active', which === 'history');
+  if (which === 'history') renderHistory();
+}
+
+function getData() {
+  const d = { mode };
+  scalarFields.forEach(id => { d[id] = val(id); });
+  return d;
+}
+
+function setData(d) {
+  if (d.teardown === undefined && d.setup !== undefined) {
+    d.teardown = 0;
+  }
+  if (d.expPrice1 === undefined && d.otherExpenses !== undefined && Number(d.otherExpenses) > 0) {
+    d.expName1 = 'Other event expenses';
+    d.expPrice1 = d.otherExpenses;
+  }
+
+  scalarFields.forEach(id => {
+    if (d[id] !== undefined) {
+      if ($(id).type === 'checkbox') $(id).checked = !!d[id];
+      else $(id).value = d[id];
+    } else {
+      if ($(id).type === 'checkbox') $(id).checked = false;
+      else $(id).value = $(id).defaultValue || '';
+    }
+  });
+  mode = d.mode || 'hourly';
+  render();
+}
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem('coffeeTrailerQuotes') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveHistory(arr) {
+  localStorage.setItem('coffeeTrailerQuotes', JSON.stringify(arr));
+}
+
+$('saveBtn').onclick = () => {
+  const d = getData();
+  const c = calc();
+  d.id = Date.now();
+  d.savedAt = new Date().toLocaleString();
+  d.total = c.grossRevenue;
+  const h = getHistory();
+  h.unshift(d);
+  saveHistory(h);
+  $('saveBtn').textContent = 'Quote Saved ✓';
+  setTimeout(() => { $('saveBtn').textContent = 'Save Quote'; }, 1500);
+};
+
+function renderHistory() {
+  const h = getHistory();
+  $('historyList').innerHTML = h.length
+    ? h.map(q => `
+        <div class="history-item">
+          <div>
+            <strong>${safe(q.client || 'Untitled Client')} · ${money(q.total)}</strong>
+            <small>${safe(q.event || 'Event')} · Saved ${safe(q.savedAt || '')}</small>
+          </div>
+          <div class="actions" style="margin:0">
+            <button class="secondary" type="button" data-load="${q.id}">Open</button>
+            <button class="secondary danger" type="button" data-delete="${q.id}">Delete</button>
+          </div>
+        </div>
+      `).join('')
+    : '<p class="small">No saved quotes yet.</p>';
+}
+
+$('historyList').addEventListener('click', e => {
+  const loadId = Number(e.target.dataset.load);
+  const delId = Number(e.target.dataset.delete);
+  if (!loadId && !delId) return;
+
+  const h = getHistory();
+  if (loadId) {
+    const q = h.find(x => x.id === loadId);
+    if (q) {
+      setData(q);
+      showTab('calculator');
+    }
+  } else if (delId) {
+    if (confirm('Delete this saved quote?')) {
+      saveHistory(h.filter(x => x.id !== delId));
+      renderHistory();
+    }
+  }
+});
+
+$('resetBtn').onclick = () => {
+  if (!confirm('Reset all calculator fields to default values?')) return;
+  document.querySelectorAll('input').forEach(i => {
+    if (i.type === 'checkbox') i.checked = false;
+    else i.value = i.defaultValue || '';
+  });
+  for (let i = 1; i <= 5; i++) {
+    $('expName' + i).value = '';
+    $('expPrice' + i).value = '';
+  }
+  $('client').value = '';
+  $('event').value = '';
+  $('location').value = '';
+  $('paidHours').value = '';
+  mode = 'hourly';
+  render();
+};
+
+$('printBtn').onclick = () => {
+  document.body.classList.remove('print-report');
+  window.print();
+};
+
+$('reportBtn').onclick = () => {
+  buildInternalReportHTML();
+  document.body.classList.add('print-report');
+  window.print();
+  document.body.classList.remove('print-report');
+};
+
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('print-report');
+});
+
 render();
 </script>
 </body>
