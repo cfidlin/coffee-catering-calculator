@@ -534,6 +534,7 @@ footer {
           <div class="field"><label for="guests">Estimated Guest Count</label><input id="guests" type="number" min="0" step="1" value="100"></div>
           <div class="field full"><label for="perGuest">Price Per Guest ($)</label><input id="perGuest" type="number" min="0" step="0.01" value="8"></div>
         </div>
+        <label class="check"><input id="excludePrepPackage" type="checkbox"> Exclude stocking/prep, setup &amp; teardown from Guest Package quote (still included in internal net)</label>
         <div class="subtotal-line"><span>Total billable hours</span><strong id="totalHours">4.50 hrs</strong></div>
       </section>
 
@@ -599,7 +600,7 @@ footer {
           <span class="amt" id="packageComp">$1,215.00</span>
         </button>
       </div>
-      <div class="row"><span id="baseLbl">Hourly minimum</span><b id="baseVal">$675.00</b></div>
+      <div class="row" id="baseLine"><span id="baseLbl">Hourly minimum</span><b id="baseVal">$675.00</b></div>
       <div class="row" id="guestLine" style="display:none"><span>Guest package</span><b id="guestVal">$800.00</b></div>
       <div class="row"><span>Employee charge</span><b id="laborVal">$0.00</b></div>
       <div class="row"><span>Travel charge</span><b id="travelVal">$40.00</b></div>
@@ -671,7 +672,7 @@ footer {
 const $ = id => document.getElementById(id);
 const keys = [
   'client','event','location',
-  'stock','setup','teardown','service','hourlyRate','guests','perGuest',
+  'stock','setup','teardown','service','hourlyRate','guests','perGuest','excludePrepPackage',
   'miles','mileRate','vehicleCost',
   'employees','wage','paidHours','addLabor','addExpenses',
   'expName1','expPrice1','expName2','expPrice2','expName3','expPrice3','expName4','expPrice4','expName5','expPrice5'
@@ -702,8 +703,11 @@ function compute() {
   const hourlyRate = num('hourlyRate');
   const guests = num('guests'), perGuest = num('perGuest');
 
+  const excludePrepPackage = $('excludePrepPackage').checked;
+  const packagePrepCharge = excludePrepPackage ? 0 : (prepHours * hourlyRate);
+
   const hourlyBase = totalHours * hourlyRate;
-  const packageBase = (prepHours * hourlyRate) + (guests * perGuest);
+  const packageBase = packagePrepCharge + (guests * perGuest);
 
   const miles = num('miles'), mileRate = num('mileRate'), vehicleCost = num('vehicleCost');
   const travelRevenue = miles * mileRate;
@@ -726,6 +730,7 @@ function compute() {
 
   return {
     stock, setup, teardown, service, prepHours, totalHours, hourlyRate, guests, perGuest,
+    excludePrepPackage, packagePrepCharge,
     hourlyBase, packageBase,
     hourlyQuoteTotal: hourlyBase + travelRevenue + laborCharge + customCharge,
     packageQuoteTotal: packageBase + travelRevenue + laborCharge + customCharge,
@@ -749,8 +754,9 @@ function render() {
   $('hourlyComp').textContent = money(c.hourlyQuoteTotal);
   $('packageComp').textContent = money(c.packageQuoteTotal);
 
+  $('baseLine').style.display = (mode === 'package' && c.excludePrepPackage) ? 'none' : 'flex';
   $('baseLbl').textContent = mode === 'hourly' ? 'Hourly minimum' : 'Prep / setup / teardown';
-  $('baseVal').textContent = money(mode === 'hourly' ? c.hourlyBase : c.prepHours * c.hourlyRate);
+  $('baseVal').textContent = money(mode === 'hourly' ? c.hourlyBase : c.packagePrepCharge);
   $('guestLine').style.display = mode === 'package' ? 'flex' : 'none';
   $('guestVal').textContent = money(c.guests * c.perGuest);
   $('laborVal').textContent = money(c.laborCharge);
@@ -771,7 +777,9 @@ function render() {
   const lines = mode === 'hourly'
     ? [['Event hours (' + c.totalHours.toFixed(2) + ' × ' + money(c.hourlyRate) + ')', c.hourlyBase]]
     : [
-        ['Prep, setup & teardown (' + c.prepHours.toFixed(2) + ' × ' + money(c.hourlyRate) + ')', c.prepHours * c.hourlyRate],
+        ...(!c.excludePrepPackage && c.packagePrepCharge > 0
+          ? [['Prep, setup & teardown (' + c.prepHours.toFixed(2) + ' × ' + money(c.hourlyRate) + ')', c.packagePrepCharge]]
+          : []),
         ['Guest package (' + c.guests + ' × ' + money(c.perGuest) + ')', c.guests * c.perGuest]
       ];
   if (c.laborCharge > 0) lines.push(['Staffing charge', c.laborCharge]);
@@ -893,6 +901,7 @@ $('savedList').addEventListener('click', e => {
         q.expPrice1 = q.otherExpenses;
       }
       if (q.addExpenses === undefined) q.addExpenses = true;
+      if (q.excludePrepPackage === undefined) q.excludePrepPackage = false;
       keys.forEach(k => {
         if (q[k] !== undefined) {
           if ($(k).type === 'checkbox') $(k).checked = !!q[k];
